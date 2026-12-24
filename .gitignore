@@ -1,0 +1,14 @@
+.env
+
+.venv/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Mac
+.DS_Store
+
+# নমুনা ছবি (ছবি যাচাই টেস্টের জন্য)
+test_images/
