@@ -1,7 +1,7 @@
 .env
 
 .venv/
-
+venv/*
 __pycache__/
 *.pyc
 .pytest_cache/
@@ -9,6 +9,6 @@ __pycache__/
 
 # Mac
 .DS_Store
-
+.vscode/
 # নমুনা ছবি (ছবি যাচাই টেস্টের জন্য)
 test_images/
