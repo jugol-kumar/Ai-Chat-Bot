@@ -16,6 +16,30 @@ class Analyzer:
             {
                 "role": "system",
                 "content": "Classify the sentiment of the text as positive, negative, or neutral.",
+            },
+            {
+                "role": "user",
+                "content": "I love this product! It's amazing.",
+            },
+            {
+                "role": "assistant",
+                "content": "Sentiment: Positive",
+            },
+            {
+                "role": "user",
+                "content": "This is the worst experience I've ever had.",
+            },
+            {
+                "role": "assistant",
+                "content": "Sentiment: Negative",
+            },
+            {
+                "role": "user",
+                "content": "It's okay, not great but not bad either.",
+            },
+            {
+                "role": "assistant",
+                "content": "Sentiment: Neutral",
             }
         ]
 
@@ -34,7 +58,7 @@ class Analyzer:
 
 def main():
     analyzer = Analyzer()
-    sentiment = analyzer.sentiment_analysis("it's awesome")
+    sentiment = analyzer.sentiment_analysis("it want not bad. but not super good. ")
     print(f"Sentiment: {sentiment}")
 
 if __name__ == "__main__":
