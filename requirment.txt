@@ -2,3 +2,4 @@ tiktoken
 dotenv
 openai
 transformers
+tourch
