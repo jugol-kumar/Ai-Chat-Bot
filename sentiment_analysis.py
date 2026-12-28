@@ -3,7 +3,7 @@ import os
 import tiktoken
 from dotenv import load_dotenv
 from openai import OpenAI
-from transformers import AutoTokenizer
+from transformers import pipeline
 import time
 
 load_dotenv()
@@ -11,7 +11,7 @@ load_dotenv()
 
 class Analyzer:
     def __init__(self):
-        self.llm = OpenAI(api_key=os.getenv("GRAQ_API_KEY"), base_url="https://api.groq.com/openai/v1")
+        self.classifier = pipeline('zero-shot-classification', 'typeform/distilbert-base-uncased-mnli')
         self.context = [
             {
                 "role": "system",
@@ -44,21 +44,16 @@ class Analyzer:
         ]
 
     def sentiment_analysis(self, text):
-        llm_response = self.llm.chat.completions.create(
-            model="openai/gpt-oss-120b",
-            temperature=0.1,
-            messages=[
-                *self.context,
-                {"role": "user", "content": text},
-            ],
-        )
+        # labels = ['posative', 'negative', 'neutral']
+        labels = ['Electronics', 'Food', 'Sports']
+        response = self.classifier(text, candidate_labels=labels)
         
-        return llm_response.choices[0].message.content
+        return response
 
 
 def main():
     analyzer = Analyzer()
-    sentiment = analyzer.sentiment_analysis("it want not bad. but not super good. ")
+    sentiment = analyzer.sentiment_analysis("this light is spesially for the cricket field")
     print(f"Sentiment: {sentiment}")
 
 if __name__ == "__main__":
