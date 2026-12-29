@@ -1,5 +1,10 @@
 tiktoken
-dotenv
+python-dotenv
 openai
 transformers
-tourch
+torch
+pypdf
+sentence-transformers
+langchain_text_splitters
+langchain_huggingface
+langchain-chroma

@@ -12,3 +12,5 @@ __pycache__/
 .vscode/
 # নমুনা ছবি (ছবি যাচাই টেস্টের জন্য)
 test_images/
+
+chroma
