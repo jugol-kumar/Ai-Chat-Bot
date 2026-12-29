@@ -1,10 +1,6 @@
-import os
 
-import tiktoken
 from dotenv import load_dotenv
-from openai import OpenAI
 from transformers import pipeline
-import time
 
 load_dotenv()
 
