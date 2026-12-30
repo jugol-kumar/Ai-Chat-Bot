@@ -16,7 +16,7 @@ model = HuggingFaceEmbeddings(
     encode_kwargs={'normalize_embeddings': True}
 )
 
-llm = OpenAI(api_key=os.getenv("GRAQ_API_KEY"), base_url="https://api.groq.com/openai/v1")
+llm = OpenAI(api_key=os.getenv("GROQ_API_KEY"), base_url="https://api.groq.com/openai/v1")
 
 
 vactor_db = Chroma(

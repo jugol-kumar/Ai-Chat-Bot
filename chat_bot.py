@@ -15,7 +15,7 @@ class ChatBot:
     iterations = 0
     
     def __init__(self):
-        self.llm = OpenAI(api_key=os.getenv("GRAQ_API_KEY"), base_url="https://api.groq.com/openai/v1")
+        self.llm = OpenAI(api_key=os.getenv("GROQ_API_KEY"), base_url="https://api.groq.com/openai/v1")
         self.context = [
             {
                 "role": "system",
